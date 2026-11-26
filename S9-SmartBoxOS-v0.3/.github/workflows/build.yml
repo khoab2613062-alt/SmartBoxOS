@@ -1,0 +1,28 @@
+name: Build SmartBoxOS ARM64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test and compile both static ARM64 binaries
+        run: bash scripts/build-arm64.sh
+      - name: Native BuildBox end-to-end test
+        run: bash scripts/test-buildbox-native.sh
+      - name: ARM64 userspace smoke test (not phone hardware)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user
+          qemu-aarch64 dist/storageos probe > dist/qemu-probe.txt
+          qemu-aarch64 dist/buildbox version > dist/buildbox-version.txt
+          qemu-aarch64 dist/buildbox status > dist/buildbox-status.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartboxos-v0.3-arm64
+          path: dist/
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+# Design budget only, not a partition table. No tool applies this file.
+# Actual UFS user LUN and existing firmware partitions must be measured first.
+[budget_gib]
+nominal_total = 238.4
+usb_image = 128
+build_workspace = 88
+linux = 6
+existing_and_reserve = 16.4
+[storage_policy]
+writeback_enabled = false
+max_read_cache_mib_advisory = 3072
+nas_enabled = false
+[build_policy]
+max_jobs = 3
+min_available_mib = 1792
+sccache_limit = "8G"
